@@ -14,4 +14,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     @Query("select u from User u where lower(u.name) like lower(concat('%', :term, '%'))")
     List<User> safeSearchByName(@Param("term") String term);
+
 }
